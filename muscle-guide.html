@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kas Atlası — Antrenman Rehberi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #121110;
+    --surface: #1c1a17;
+    --surface-2: #242220;
+    --line: #34302a;
+    --cream: #f1ece1;
+    --muted: #948b7d;
+    --accent: #ff5a1f;
+    --accent-dim: #7a3115;
+    --lime: #cfff5c;
+    --muscle-idle: #3a342c;
+    --muscle-hover: #ff5a1f;
+    --muscle-active: #cfff5c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    background: var(--bg);
+    color: var(--cream);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body{
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(255,90,31,0.07), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(207,255,92,0.05), transparent 45%);
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+    border-bottom:1px solid var(--line);
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color: var(--accent);
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    background: var(--accent);
+    border-radius:50%;
+    box-shadow:0 0 8px var(--accent);
+  }
+  h1{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size: clamp(34px, 5.5vw, 56px);
+    line-height:0.98;
+    letter-spacing:-0.01em;
+    text-transform:uppercase;
+  }
+  h1 span{ color: var(--accent); }
+  .sub{
+    max-width:420px;
+    color: var(--muted);
+    font-size:14.5px;
+    line-height:1.55;
+  }
+
+  /* ---------- VIEW TOGGLE ---------- */
+  .toggle-group{
+    display:flex;
+    gap:0;
+    border:1px solid var(--line);
+    border-radius:999px;
+    overflow:hidden;
+    width:fit-content;
+    margin: 0 auto 28px;
+  }
+  .toggle-group button{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    background:transparent;
+    color:var(--muted);
+    border:none;
+    padding:10px 22px;
+    cursor:pointer;
+    transition: all .2s ease;
+  }
+  .toggle-group button.active{
+    background: var(--accent);
+    color:#181410;
+    font-weight:600;
+  }
+  .toggle-group button:not(.active):hover{
+    color: var(--cream);
+  }
+
+  /* ---------- MAIN LAYOUT ---------- */
+  .stage{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    align-items:flex-start;
+  }
+  @media (max-width: 880px){
+    .stage{ grid-template-columns: 1fr; }
+  }
+
+  .figure-panel{
+    background: var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding: 20px 10px 10px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .scan-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    color: var(--muted);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    align-self:flex-start;
+    padding-left:8px;
+    margin-bottom:6px;
+  }
+
+  svg.body-svg{
+    width:100%;
+    max-width:340px;
+    height:auto;
+    display:block;
+    filter: drop-shadow(0 12px 30px rgba(0,0,0,0.45));
+  }
+  .view{ display:none; }
+  .view.active{ display:block; }
+
+  .muscle{
+    fill: var(--muscle-idle);
+    stroke: rgba(241,236,225,0.18);
+    stroke-width:1;
+    cursor:pointer;
+    transition: fill .18s ease, stroke .18s ease;
+  }
+  .muscle:hover{
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .muscle.active{
+    fill: var(--lime);
+    stroke: var(--lime);
+  }
+  .bodyline{
+    fill: #28241f;
+    stroke: rgba(241,236,225,0.12);
+    stroke-width:1;
+  }
+
+  .hint{
+    font-size:11.5px;
+    color: var(--muted);
+    margin-top:14px;
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- INFO PANEL ---------- */
+  .info-panel{
+    background: var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding: 30px 28px;
+    min-height: 420px;
+    position:relative;
+    overflow:hidden;
+  }
+  .info-empty{
+    height:100%;
+    min-height:360px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    color: var(--muted);
+  }
+  .info-empty .big-num{
+    font-family:'Oswald', sans-serif;
+    font-size:64px;
+    color: var(--line);
+    line-height:1;
+    margin-bottom:8px;
+  }
+  .info-empty p{ font-size:14px; max-width:280px; line-height:1.6; }
+
+  .info-content{ display:none; }
+  .info-content.active{ display:block; animation: rise .35s ease; }
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(10px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .muscle-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color: var(--lime);
+    margin-bottom:8px;
+    display:block;
+  }
+  .info-content h2{
+    font-family:'Oswald', sans-serif;
+    font-size:34px;
+    text-transform:uppercase;
+    letter-spacing:-0.01em;
+    margin-bottom:14px;
+  }
+  .info-desc{
+    color: var(--muted);
+    font-size:14.5px;
+    line-height:1.65;
+    margin-bottom:24px;
+    padding-bottom:24px;
+    border-bottom:1px solid var(--line);
+  }
+  .ex-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color: var(--accent);
+    margin-bottom:14px;
+  }
+  .exercise{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .exercise:last-child{ border-bottom:none; }
+  .exercise-name{
+    font-size:14.5px;
+    font-weight:500;
+  }
+  .exercise-meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color: var(--muted);
+    white-space:nowrap;
+    padding-left:16px;
+  }
+
+  footer{
+    text-align:center;
+    margin-top:50px;
+    font-size:12px;
+    color: var(--line);
+    font-family:'JetBrains Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">İnteraktif Kas Atlası</div>
+      <h1>Vücudunu <span>tanı</span>,<br>doğru kası <span>hedefle</span></h1>
+    </div>
+    <p class="sub">Antrenman yapacağın kas grubuna tıkla — bölgeyle ilgili kısa bilgi ve en etkili ağırlık antrenmanlarını gör.</p>
+  </header>
+
+  <div class="toggle-group">
+    <button id="btn-front" class="active">Ön Görünüm</button>
+    <button id="btn-back">Arka Görünüm</button>
+  </div>
+
+  <div class="stage">
+    <div class="figure-panel">
+      <div class="scan-label">// kas-grubu-seç</div>
+
+      <!-- FRONT VIEW -->
+      <svg class="view active" id="view-front" viewBox="0 0 240 480" xmlns="http://www.w3.org/2000/svg">
+        <!-- head -->
+        <ellipse class="bodyline" cx="120" cy="34" rx="22" ry="26"/>
+        <!-- neck -->
+        <rect class="bodyline" x="110" y="56" width="20" height="16"/>
+        <!-- traps front -->
+        <path class="muscle" data-id="traps" d="M86 72 L120 64 L154 72 L142 90 L98 90 Z"/>
+        <!-- shoulders -->
+        <ellipse class="muscle" data-id="shoulders" cx="76" cy="92" rx="18" ry="20"/>
+        <ellipse class="muscle" data-id="shoulders" cx="164" cy="92" rx="18" ry="20"/>
+        <!-- chest -->
+        <path class="muscle" data-id="chest" d="M94 84 L120 80 L146 84 L146 124 L120 132 L94 124 Z"/>
+        <!-- biceps -->
+        <rect class="muscle" data-id="biceps" x="58" y="108" width="20" height="58" rx="10"/>
+        <rect class="muscle" data-id="biceps" x="162" y="108" width="20" height="58" rx="10"/>
+        <!-- forearms front -->
+        <rect class="muscle" data-id="forearms" x="56" y="168" width="18" height="56" rx="9"/>
+        <rect class="muscle" data-id="forearms" x="166" y="168" width="18" height="56" rx="9"/>
+        <!-- abs -->
+        <g class="muscle" data-id="abs">
+          <rect x="103" y="132" width="34" height="20" rx="3"/>
+          <rect x="103" y="154" width="34" height="20" rx="3"/>
+          <rect x="103" y="176" width="34" height="20" rx="3"/>
+        </g>
+        <!-- obliques -->
+        <path class="muscle" data-id="obliques" d="M94 132 L101 132 L101 196 L90 196 Z"/>
+        <path class="muscle" data-id="obliques" d="M146 132 L139 132 L139 196 L150 196 Z"/>
+        <!-- quads -->
+        <path class="muscle" data-id="quads" d="M96 200 L120 196 L120 296 L100 296 Z"/>
+        <path class="muscle" data-id="quads" d="M144 200 L120 196 L120 296 L140 296 Z"/>
+        <!-- calves front -->
+        <rect class="muscle" data-id="calves" x="98" y="320" width="20" height="64" rx="9"/>
+        <rect class="muscle" data-id="calves" x="122" y="320" width="20" height="64" rx="9"/>
+        <!-- feet -->
+        <ellipse class="bodyline" cx="108" cy="396" rx="14" ry="8"/>
+        <ellipse class="bodyline" cx="132" cy="396" rx="14" ry="8"/>
+      </svg>
+
+      <!-- BACK VIEW -->
+      <svg class="view" id="view-back" viewBox="0 0 240 480" xmlns="http://www.w3.org/2000/svg">
+        <ellipse class="bodyline" cx="120" cy="34" rx="22" ry="26"/>
+        <rect class="bodyline" x="110" y="56" width="20" height="16"/>
+        <!-- traps back -->
+        <path class="muscle" data-id="traps-back" d="M86 72 L120 64 L154 72 L146 100 L120 96 L94 100 Z"/>
+        <!-- rear delts -->
+        <ellipse class="muscle" data-id="rear-delts" cx="76" cy="92" rx="18" ry="20"/>
+        <ellipse class="muscle" data-id="rear-delts" cx="164" cy="92" rx="18" ry="20"/>
+        <!-- lats -->
+        <path class="muscle" data-id="lats" d="M94 96 L120 100 L120 170 L88 150 Z"/>
+        <path class="muscle" data-id="lats" d="M146 96 L120 100 L120 170 L152 150 Z"/>
+        <!-- triceps -->
+        <rect class="muscle" data-id="triceps" x="58" y="108" width="20" height="58" rx="10"/>
+        <rect class="muscle" data-id="triceps" x="162" y="108" width="20" height="58" rx="10"/>
+        <!-- forearms back -->
+        <rect class="muscle" data-id="forearms-back" x="56" y="168" width="18" height="56" rx="9"/>
+        <rect class="muscle" data-id="forearms-back" x="166" y="168" width="18" height="56" rx="9"/>
+        <!-- lower back -->
+        <path class="muscle" data-id="lower-back" d="M100 170 L140 170 L138 200 L102 200 Z"/>
+        <!-- glutes -->
+        <path class="muscle" data-id="glutes" d="M96 200 L120 196 L144 200 L142 232 L120 238 L98 232 Z"/>
+        <!-- hamstrings -->
+        <path class="muscle" data-id="hamstrings" d="M98 236 L120 240 L120 300 L100 300 Z"/>
+        <path class="muscle" data-id="hamstrings" d="M142 236 L120 240 L120 300 L140 300 Z"/>
+        <!-- calves back -->
+        <rect class="muscle" data-id="calves-back" x="98" y="320" width="20" height="64" rx="9"/>
+        <rect class="muscle" data-id="calves-back" x="122" y="320" width="20" height="64" rx="9"/>
+        <ellipse class="bodyline" cx="108" cy="396" rx="14" ry="8"/>
+        <ellipse class="bodyline" cx="132" cy="396" rx="14" ry="8"/>
+      </svg>
+
+      <div class="hint">↳ herhangi bir kas grubuna tıkla</div>
+    </div>
+
+    <div class="info-panel">
+      <div class="info-empty" id="empty-state">
+        <div class="big-num">00</div>
+        <p>Soldaki figürden bir kas grubu seç. Burada o bölgeye özel bilgi ve antrenman önerileri görünecek.</p>
+      </div>
+
+      <div class="info-content" id="info-content">
+        <span class="muscle-tag" id="info-tag">BÖLGE</span>
+        <h2 id="info-title">Kas Adı</h2>
+        <p class="info-desc" id="info-desc"></p>
+        <div class="ex-label">Önerilen Antrenmanlar</div>
+        <div id="exercise-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>KAS ATLASI — AĞIRLIK ANTRENMANI REHBERİ</footer>
+</div>
+
+<script>
+const DATA = {
+  chest: {
+    tag: "Göğüs", title: "Pectoralis (Göğüs Kasları)",
+    desc: "İtiş hareketlerinin temelini oluşturur; üst vücut gücü ve görsel kütle için en çok çalışılan bölgelerden biridir. Üst, orta ve alt göğüs farklı açılarla hedeflenebilir.",
+    exercises: [["Bench Press","4 set × 6-8"],["Incline Dumbbell Press","3 set × 8-10"],["Cable Fly","3 set × 12-15"],["Dips","3 set × 8-12"]]
+  },
+  shoulders: {
+    tag: "Omuz", title: "Deltoid (Ön/Yan Omuz)",
+    desc: "Omuz, kolun her yöne hareketinden sorumludur. Üç başlı yapısı (ön-yan-arka) nedeniyle dengeli gelişim için farklı açılarda çalışılmalıdır.",
+    exercises: [["Overhead Press","4 set × 6-8"],["Lateral Raise","4 set × 12-15"],["Arnold Press","3 set × 10"],["Front Raise","3 set × 12"]]
+  },
+  biceps: {
+    tag: "Kol", title: "Biceps Brachii",
+    desc: "Dirsek fleksiyonundan sorumlu ön kol kasıdır. Çekiş hareketlerinde yardımcı kas olarak da devreye girer; izolasyon hareketleriyle en hızlı şekillenen bölgelerden biridir.",
+    exercises: [["Barbell Curl","4 set × 8-10"],["Hammer Curl","3 set × 10-12"],["Incline Dumbbell Curl","3 set × 10"],["Cable Curl","3 set × 12-15"]]
+  },
+  forearms: {
+    tag: "Ön Kol", title: "Forearm Flexors",
+    desc: "Kavrama gücünü ve bilek hareketlerini kontrol eder. Güçlü bir kavrayış, çekiş ve deadlift gibi büyük hareketlerde performansı doğrudan etkiler.",
+    exercises: [["Wrist Curl","3 set × 15"],["Farmer's Carry","3 set × 30sn"],["Reverse Curl","3 set × 12"],["Dead Hang","3 set × max"]]
+  },
+  abs: {
+    tag: "Karın", title: "Rectus Abdominis",
+    desc: "Gövde fleksiyonu ve stabilizasyondan sorumludur. Görünürlüğü büyük oranda vücut yağ oranına bağlı olsa da, güç ve postür için kritik bir bölgedir.",
+    exercises: [["Cable Crunch","4 set × 12-15"],["Hanging Leg Raise","3 set × 12"],["Plank","3 set × 45sn"],["Weighted Sit-up","3 set × 15"]]
+  },
+  obliques: {
+    tag: "Yan Karın", title: "Oblik Kaslar",
+    desc: "Gövdenin rotasyon ve yana eğilme hareketlerini sağlar. Bel sağlığı ve sportif rotasyon hareketleri (golf, atış vb.) için önemlidir.",
+    exercises: [["Russian Twist","3 set × 20"],["Side Plank","3 set × 40sn"],["Woodchopper","3 set × 12"],["Side Bend","3 set × 15"]]
+  },
+  quads: {
+    tag: "Bacak", title: "Quadriceps",
+    desc: "Uyluğun ön tarafında yer alır, diz ekstansiyonunu sağlar. Çömelme ve itiş bazlı bacak hareketlerinin ana motorudur.",
+    exercises: [["Back Squat","4 set × 6-8"],["Leg Press","4 set × 10-12"],["Leg Extension","3 set × 12-15"],["Bulgarian Split Squat","3 set × 10"]]
+  },
+  calves: {
+    tag: "Baldır", title: "Gastrocnemius (Baldır)",
+    desc: "Ayak bileği plantar fleksiyonundan sorumludur; yürüme, koşma ve sıçrama hareketlerinde sürekli aktiftir, bu yüzden yüksek tekrar toleransı vardır.",
+    exercises: [["Standing Calf Raise","4 set × 12-15"],["Seated Calf Raise","3 set × 15-20"],["Donkey Calf Raise","3 set × 15"],["Jump Rope","3 set × 60sn"]]
+  },
+  "traps": {
+    tag: "Sırt Üstü", title: "Trapezius (Ön)",
+    desc: "Boyun ve omuz kemerini destekler, omuz elevasyonunu sağlar. Görünür bir sırt-boyun geçişi için sıkça hedeflenir.",
+    exercises: [["Barbell Shrug","4 set × 10-12"],["Dumbbell Shrug","3 set × 12"],["Upright Row","3 set × 10"],["Farmer's Walk","3 set × 30sn"]]
+  },
+  "traps-back": {
+    tag: "Sırt", title: "Trapezius (Arka)",
+    desc: "Skapula stabilizasyonu ve omuz hareketlerinde önemli rol oynar. Güçlü bir trapez, postürü ve büyük çekiş hareketlerini destekler.",
+    exercises: [["Barbell Shrug","4 set × 10-12"],["Face Pull","3 set × 15"],["Rack Pull","3 set × 6-8"],["Reverse Fly","3 set × 12"]]
+  },
+  "rear-delts": {
+    tag: "Omuz", title: "Arka Omuz (Rear Delt)",
+    desc: "Omuzun arka başıdır; postür ve omuz sağlığı için kritik olsa da genellikle ihmal edilir. Çekiş hareketlerinde dengeleyici rol oynar.",
+    exercises: [["Reverse Pec Deck","3 set × 12-15"],["Face Pull","4 set × 15"],["Bent-over Reverse Fly","3 set × 12"],["Cable Rear Delt Fly","3 set × 12"]]
+  },
+  lats: {
+    tag: "Sırt", title: "Latissimus Dorsi",
+    desc: "Sırtın 'V' görünümünden sorumlu geniş kastır. Çekme hareketlerinde ana itici güçtür ve omuz ekstansiyonunu sağlar.",
+    exercises: [["Pull-up","4 set × 6-10"],["Lat Pulldown","4 set × 10-12"],["Barbell Row","4 set × 8-10"],["Single-arm Dumbbell Row","3 set × 10"]]
+  },
+  triceps: {
+    tag: "Kol", title: "Triceps Brachii",
+    desc: "Kolun arka tarafında yer alır, dirsek ekstansiyonundan sorumludur. Kol hacminin büyük kısmını oluşturur ve tüm itiş hareketlerinde aktiftir.",
+    exercises: [["Close-grip Bench Press","4 set × 8"],["Tricep Pushdown","3 set × 12-15"],["Skull Crusher","3 set × 10"],["Overhead Extension","3 set × 12"]]
+  },
+  "forearms-back": {
+    tag: "Ön Kol", title: "Forearm Extensors",
+    desc: "Bilek ekstansiyonunu sağlar, kavrama dengesini korur. Sık ihmal edilse de dirsek sağlığı için önemlidir.",
+    exercises: [["Reverse Wrist Curl","3 set × 15"],["Reverse Curl","3 set × 12"],["Wrist Roller","3 set × tekrar"],["Plate Pinch Hold","3 set × 30sn"]]
+  },
+  "lower-back": {
+    tag: "Sırt", title: "Erector Spinae (Bel)",
+    desc: "Omurgayı stabilize eder ve gövde ekstansiyonunu sağlar. Güçlü bir bel, deadlift gibi bileşik hareketlerde ve günlük yaşamda yaralanmaları önler.",
+    exercises: [["Deadlift","4 set × 5-6"],["Hyperextension","3 set × 12-15"],["Good Morning","3 set × 10"],["Superman Hold","3 set × 30sn"]]
+  },
+  glutes: {
+    tag: "Kalça", title: "Gluteus Maximus",
+    desc: "Vücudun en güçlü kasıdır; kalça ekstansiyonu ve gövde stabilitesinden sorumludur. Alt vücut gücü ve sprint performansında kilit rol oynar.",
+    exercises: [["Hip Thrust","4 set × 8-10"],["Romanian Deadlift","4 set × 8-10"],["Bulgarian Split Squat","3 set × 10"],["Cable Kickback","3 set × 12"]]
+  },
+  hamstrings: {
+    tag: "Bacak", title: "Hamstring",
+    desc: "Uyluğun arka tarafında yer alır, diz fleksiyonu ve kalça ekstansiyonunu sağlar. Sakatlık riskini azaltmak için quadriceps ile dengeli çalışılmalıdır.",
+    exercises: [["Romanian Deadlift","4 set × 8-10"],["Leg Curl","3 set × 12-15"],["Glute Ham Raise","3 set × 8"],["Stiff-leg Deadlift","3 set × 10"]]
+  },
+  "calves-back": {
+    tag: "Baldır", title: "Soleus & Gastrocnemius",
+    desc: "Ayak bileği stabilitesi ve itiş gücünden sorumludur. Hem oturarak hem ayakta yapılan hareketlerle farklı baş bölgeleri hedeflenebilir.",
+    exercises: [["Seated Calf Raise","4 set × 15"],["Standing Calf Raise","4 set × 12"],["Single-leg Calf Raise","3 set × 12"],["Calf Press (Leg Press)","3 set × 15"]]
+  }
+};
+
+const btnFront = document.getElementById('btn-front');
+const btnBack = document.getElementById('btn-back');
+const viewFront = document.getElementById('view-front');
+const viewBack = document.getElementById('view-back');
+
+btnFront.addEventListener('click', () => {
+  btnFront.classList.add('active'); btnBack.classList.remove('active');
+  viewFront.classList.add('active'); viewBack.classList.remove('active');
+});
+btnBack.addEventListener('click', () => {
+  btnBack.classList.add('active'); btnFront.classList.remove('active');
+  viewBack.classList.add('active'); viewFront.classList.remove('active');
+});
+
+const emptyState = document.getElementById('empty-state');
+const infoContent = document.getElementById('info-content');
+const infoTag = document.getElementById('info-tag');
+const infoTitle = document.getElementById('info-title');
+const infoDesc = document.getElementById('info-desc');
+const exerciseList = document.getElementById('exercise-list');
+
+let activeEls = [];
+
+document.querySelectorAll('.muscle').forEach(el => {
+  el.addEventListener('click', () => {
+    const id = el.getAttribute('data-id');
+    const d = DATA[id];
+    if(!d) return;
+
+    activeEls.forEach(e => e.classList.remove('active'));
+    activeEls = Array.from(document.querySelectorAll(`.muscle[data-id="${id}"]`));
+    activeEls.forEach(e => e.classList.add('active'));
+
+    emptyState.style.display = 'none';
+    infoContent.classList.add('active');
+
+    infoTag.textContent = d.tag;
+    infoTitle.textContent = d.title;
+    infoDesc.textContent = d.desc;
+    exerciseList.innerHTML = d.exercises.map(([name, meta]) =>
+      `<div class="exercise"><span class="exercise-name">${name}</span><span class="exercise-meta">${meta}</span></div>`
+    ).join('');
+  });
+});
+</script>
+</body>
+</html>
